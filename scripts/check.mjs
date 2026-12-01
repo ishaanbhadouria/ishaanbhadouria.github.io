@@ -19,11 +19,16 @@ assert(html.includes('aria-expanded="false"'));
 assert(!html.includes('—'),'No em dashes');
 assert(!html.includes('href=""'));
 assert(!html.includes('Download résumé'),'Résumé must stay hidden until supplied');
-assert(!html.includes('mailto:'),'No private email published');
+assert(html.includes('href="mailto:ishaan.bhadouria@gmail.com"'),'Approved public email is clickable');
+assert(!/TEDx|Tampa/.test(html),'Removed outdated personal references');
+assert(html.includes('Watch Basketball Highlights'));
+assert.equal(profile.basketballPhotos.length,2,'Both basketball photographs are configured');
+for(const photo of profile.basketballPhotos)assert(html.includes(`src="${photo.src}"`),'Basketball photographs appear in the gallery');
+assert(html.includes('Career Fellow | Career and Professional Development Office, Washington and Lee University'));
 assert(html.includes('Pitching Vocalytix, the former name of Avaixa AI.'));
 assert(!html.includes('Portrait coming soon'),'Headshot is integrated');
 for(const m of html.matchAll(/<img\b([^>]+)>/g)){assert(/alt="[^"]+"/.test(m[1]));assert(/width="\d+"/.test(m[1]));assert(/height="\d+"/.test(m[1]));}
-const assets=['site.css','site.js','assets/photos/ishaan-headshot.jpg','assets/photos/ishaan-pitching.jpg','social-preview.jpg'];
+const assets=['site.css','site.js','assets/photos/ishaan-headshot.jpg','assets/photos/ishaan-pitching.jpg','social-preview.jpg',...profile.basketballPhotos.map(photo=>photo.src)];
 let total=Buffer.byteLength(html);for(const path of assets)total+=(await stat('dist/'+path)).size;
 assert(total<900000,`Page assets exceed 900 KB: ${total}`);
 assert((await readFile('dist/site.css','utf8')).includes('prefers-reduced-motion:reduce'));

@@ -4,7 +4,9 @@ Only public-ready assets belong here. Every file in public/ is copied to the web
 
 - photos/ishaan-headshot.jpg: optimized homepage headshot.
 - photos/ishaan-pitching.jpg: optimized entrepreneurship photograph.
-- photos/: add basketball, TEDx, and campus photographs here with clear names.
+- photos/ishaan-basketball-practice.jpg: optimized practice photograph, 597 × 335.
+- photos/ishaan-basketball-game.jpg: optimized game photograph, 457 × 437.
+- photos/: add additional basketball and campus photographs here with clear names.
 - projects/: add optimized project screenshots.
 - documents/: add an approved public résumé PDF here.
 

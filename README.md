@@ -25,7 +25,8 @@ The production website is in `dist/`. You can also open `dist/index.html` direct
 Edit `src/data/profile.mjs`. The text is grouped into about paragraphs, projects, experience, research, leadership, videos, assets, and links. Keep the surrounding quotes, commas, and brackets. Use a blank string for links or assets that are not ready. The build hides them. Add additional objects inside arrays to expand a section.
 
 - Résumé: place the approved PDF in `public/assets/documents/`, then set `assets.resume` to its `assets/documents/...pdf` path. This activates the download link in Experience.
-- Email and GitHub: fill the corresponding `links` fields when ready. Email becomes a mailto link. No message form or data collection is used.
+- Public email is approved and configured as ishaan.bhadouria@gmail.com. GitHub remains hidden until supplied. Email uses a mailto link. No message form or data collection is used.
+- Basketball photographs: add `{ src: 'assets/photos/filename.jpg', alt: 'Accurate description', width: 1200, height: 1600 }` entries to `basketballPhotos`. The gallery keeps native proportions and stacks on mobile.
 - Photographs: add optimized images to `public/assets/photos/` and set the matching `assets` field. Untouched originals are in `originals/`, outside the build and excluded from Git.
 - Videos: add `{ title: 'Video title', url: 'https://www.youtube.com/watch?v=...' }` inside `videos`. These render in Athletics as direct links without third-party embeds or tracking.
 - Research: add a title and text to the research array. Do not claim publications before they exist.
@@ -58,3 +59,7 @@ Only files inside public/ and generated HTML/CSS/JS go into dist/. No credential
 ## Verification limits in this session
 
 Production generation and static checks can run. The execution sandbox blocks outbound package downloads and opening a local server port. Browser visual checks, runtime interactions, console inspection, and live verification must resume after the preview is started outside that restriction. GitHub CLI currently reports an expired stored login. Nothing is published.
+
+## Approved publication handoff
+
+Publication was approved December 1, 2026. The public repository exists at https://github.com/ishaanbhadouria/ishaanbhadouria.github.io. This execution session cannot connect to GitHub from the shell. Run `bash scripts/publish.sh` in a regular Terminal from this folder. It refreshes authentication when needed, verifies the account and remote, builds and checks the site, pushes without force, enables GitHub Pages with the prepared Actions workflow, and starts deployment. It does not enable billing or buy anything. Live browser and responsive verification remain pending after publication.
