@@ -1,0 +1,15 @@
+import { mkdir, readFile, writeFile, cp, rm } from 'node:fs/promises';
+import profile from '../src/data/profile.mjs';
+import { render } from '../src/render.mjs';
+const site = new URL(process.env.SITE_URL || 'https://ishaanbhadouria.github.io/');
+await rm('dist', {recursive:true,force:true});
+await mkdir('dist',{recursive:true});
+await cp('public','dist',{recursive:true});
+await cp('src/styles/site.css','dist/site.css');
+await cp('src/site.js','dist/site.js');
+await writeFile('dist/index.html',render(profile,site));
+await writeFile('dist/404.html',`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Page not found | ${profile.name}</title><link rel="stylesheet" href="/site.css"><main class="section"><h1>Page not found.</h1><a href="/">Return to ${profile.name}</a></main></html>`);
+await writeFile('dist/robots.txt',`User-agent: *\nAllow: /\nSitemap: ${new URL('sitemap.xml',site)}\n`);
+await writeFile('dist/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${site.href}</loc></url></urlset>`);
+await writeFile('dist/.nojekyll','');
+console.log('Built static site in dist/. No dependencies, APIs, or runtime services.');
